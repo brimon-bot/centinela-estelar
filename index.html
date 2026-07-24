@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070a1c" />
+    <title>Centinela Estelar</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Volver al inicio">CENTINELA <span>ESTELAR</span></a>
+        <div class="header-actions">
+          <button id="pause-button" class="icon-button" type="button" title="Pausar misión">Ⅱ <span>Pausar</span></button>
+          <button id="sound-button" class="icon-button" type="button" aria-pressed="true" title="Desactivar sonido">♬ <span>Sonido: sí</span></button>
+          <button id="restart-button" class="icon-button" type="button" title="Reiniciar misión">↻ <span>Reiniciar</span></button>
+        </div>
+      </header>
+
+      <section class="hud" aria-label="Estado de la misión">
+        <div class="hud-item"><small>PUNTOS</small><strong id="score">000000</strong></div>
+        <div class="hud-item energy"><small>ENERGÍA</small><div id="energy-bars" aria-label="3 unidades de energía"></div></div>
+        <div class="hud-item level"><small>NIVEL</small><strong id="level">01</strong></div>
+      </section>
+
+      <section class="canvas-frame" aria-label="Área de juego">
+        <canvas id="game-canvas" width="960" height="600" aria-label="Centinela Estelar. Usa A y D o flechas para moverte; espacio para disparar; P para pausar."></canvas>
+        <div id="mission-message" class="mission-message" aria-live="polite"></div>
+
+        <section id="welcome-screen" class="overlay active" aria-labelledby="game-title">
+          <div class="panel hero-panel">
+            <p class="eyebrow">ESTACIÓN AURORA · SECTOR EXTERIOR</p>
+            <h1 id="game-title">CENTINELA <em>ESTELAR</em></h1>
+            <p>La flota invasora se aproxima. Activa el escudo y defiende las colonias.</p>
+            <div class="button-row">
+              <button id="play-button" class="button primary" type="button">Jugar</button>
+              <button id="instructions-button" class="button secondary" type="button">Instrucciones</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="instructions-screen" class="overlay" aria-labelledby="instructions-title" hidden>
+          <div class="panel instructions-panel">
+            <p class="eyebrow">PROTOCOLO DE VUELO</p>
+            <h2 id="instructions-title">Controles</h2>
+            <div class="control-grid">
+              <div class="desktop-instructions"><p><kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd><span>Mover el Centinela</span></p><p><kbd>ESPACIO</kbd><span>Disparar plasma</span></p><p><kbd>P</kbd><span>Pausar / continuar</span></p></div>
+              <div class="mobile-instructions"><p><kbd>◀</kbd> <kbd>▶</kbd><span>Mover el Centinela</span></p><p><kbd>DISPARAR</kbd><span>Atacar con plasma</span></p><p><kbd>PAUSA</kbd><span>Detener / continuar</span></p></div>
+            </div>
+            <p class="hint">En computadora usa el teclado; en celular usa los controles inferiores. Tras recibir daño tendrás un breve escudo de emergencia.</p>
+            <button id="back-button" class="button primary" type="button">Entendido</button>
+          </div>
+        </section>
+
+        <section id="pause-screen" class="overlay" aria-labelledby="pause-title" hidden>
+          <div class="panel compact"><p class="eyebrow">SISTEMAS EN ESPERA</p><h2 id="pause-title">Misión pausada</h2><div class="button-row"><button id="resume-button" class="button primary" type="button">Continuar</button><button class="button secondary menu-action" type="button">Menú principal</button></div></div>
+        </section>
+        <section id="level-screen" class="overlay" aria-labelledby="level-title" hidden>
+          <div class="panel compact level-panel">
+            <p class="eyebrow">SALTO DE SECTOR</p>
+            <h2 id="level-title">Nivel 01</h2>
+            <p id="level-mission"></p>
+            <div class="transition-stats"><span>Puntos <b id="transition-score">000000</b></span><span>Energía <b id="transition-energy">3 / 3</b></span></div>
+            <button id="next-level-button" class="button primary" type="button">Comenzar misión</button>
+          </div>
+        </section>
+        <section id="boss-intro-screen" class="overlay" aria-labelledby="boss-intro-title" hidden>
+          <div class="panel compact end-panel defeat"><p class="eyebrow danger">ALERTA MÁXIMA</p><h2 id="boss-intro-title">El Guardián Abismal ha despertado</h2><p>Prepárate para el combate final.</p><p>La estación Aurora depende de ti. Destruye al invasor final.</p><button id="boss-start-button" class="button primary" type="button">Enfrentar al jefe final</button></div>
+        </section>
+        <section id="game-over-screen" class="overlay" aria-labelledby="game-over-title" hidden>
+          <div class="panel compact end-panel defeat"><p class="eyebrow danger">ESCUDO COMPROMETIDO</p><h2 id="game-over-title">La estación Aurora ha caído</h2><p id="game-over-reason"></p><div class="button-row"><button class="button primary restart-action" type="button">Reintentar</button><button class="button secondary menu-action" type="button">Menú principal</button></div></div>
+        </section>
+        <section id="victory-screen" class="overlay" aria-labelledby="victory-title" hidden>
+          <div class="panel compact end-panel victory"><p class="eyebrow success">¡VICTORIA GALÁCTICA!</p><h2 id="victory-title">El Guardián Abismal ha sido derrotado</h2><p>La estación Aurora está a salvo.</p><p id="victory-summary">Tu defensa salvó a las colonias humanas.</p><div class="button-row"><button class="button primary menu-action" type="button">Volver al menú principal</button></div></div>
+        </section>
+      </section>
+      <section id="touch-controls" class="touch-controls" aria-label="Controles táctiles" aria-hidden="true">
+        <div class="touch-movement"><button class="touch-button direction" data-touch-key="left" type="button" aria-label="Mover a la izquierda">◀</button><button class="touch-button direction" data-touch-key="right" type="button" aria-label="Mover a la derecha">▶</button></div>
+        <button id="touch-fire" class="touch-button fire" type="button" aria-label="Disparar plasma">DISPARAR</button>
+        <button id="touch-pause" class="touch-button pause" type="button" aria-label="Pausar misión">Ⅱ</button>
+      </section>
+      <p class="footer-hint">A/D o ←/→ para volar · ESPACIO para disparar · P para pausar</p>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
